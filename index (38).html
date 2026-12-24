@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If Clause ง่าย ๆ Type 0, 1, 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--if:#1d4ed8;--ifb:#dbeafe;--mn:#c2410c;--mnb:#ffedd5;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--ink:#1e293b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Sarabun","TH Sarabun New","Leelawadee UI",Tahoma,sans-serif;background:#e0f2fe;color:var(--ink);font-size:19px;line-height:1.45;min-height:100vh}
+#app{max-width:620px;margin:0 auto;padding:10px 12px 28px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none}
+button:focus-visible,input:focus-visible,.w:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+.card{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+h1{font-size:1.5rem;line-height:1.25;color:#0c4a6e}
+h2{font-size:1.2rem;color:#0c4a6e;line-height:1.3}
+.mut{color:#475569;font-size:.95rem}
+label{display:block;font-weight:700;margin-top:8px}
+input{width:100%;border:2px solid #94a3b8;border-radius:12px;padding:8px 12px;background:#fff}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{display:block;width:100%;background:#0369a1;color:#fff;font-weight:800;font-size:1.15rem;border-radius:14px;padding:11px;margin-top:12px}
+.big.alt{background:#fff;color:#0369a1;border:2px solid #0369a1}
+.err{color:var(--no);font-weight:700;margin-top:8px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.home{background:#fff;border-radius:12px;padding:5px 12px;font-weight:700;white-space:nowrap}
+.pg{flex:1;height:12px;background:#fff;border-radius:99px;overflow:hidden}.pg i{display:block;height:100%;background:#22c55e;border-radius:99px;transition:width .3s}
+.ct{font-weight:800;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;border:3px solid transparent}
+.menu.now{border-color:#f59e0b}
+.menu .e{font-size:2.3rem;line-height:1}
+.menu b{font-size:1.2rem;display:block;line-height:1.25}
+.menu .sc{margin-left:auto;font-weight:800;text-align:center;white-space:nowrap;line-height:1.2}
+.fm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:stretch;margin:2px 0 8px}
+.fm>span{border-radius:10px;padding:2px 12px;font-weight:800;border:3px solid transparent}
+.fi{background:var(--ifb);color:var(--if)}.fn{background:var(--mnb);color:var(--mn)}
+.fm .hl{border-color:currentColor}
+.pic{font-size:3.1rem;line-height:1.2;text-align:center;letter-spacing:.06em}
+.ask{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.sen{font-size:1.42rem;line-height:1.55;font-weight:700;text-align:center}
+.ic{color:var(--if)}.mc{color:var(--mn)}
+.cause{background:var(--ifb);border-radius:16px;padding:8px 12px;text-align:center}
+.lab{display:inline-block;color:#fff;border-radius:99px;font-size:.85rem;font-weight:800;padding:0 12px}
+.lab.i{background:var(--if)}.lab.m{background:var(--mn)}
+.blank{display:inline-block;min-width:4.2em;border-bottom:4px dotted currentColor;text-align:center}
+.blank.ok{border:none;background:var(--okb);color:var(--ok);border-radius:10px;padding:0 8px;min-width:0}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #cbd5e1;border-radius:16px;padding:7px 8px 7px 12px;margin-top:8px}
+.opt .oe{font-size:2rem;line-height:1.1}
+.opt .ot{flex:1;font-weight:700;font-size:1.22rem}
+.pick{background:#0369a1;color:#fff;font-weight:800;border-radius:12px;padding:9px 16px;white-space:nowrap}
+.opt.good{border-color:#22c55e;background:var(--okb)}.opt.bad{border-color:#fca5a5;background:var(--nob)}
+.opt.off{opacity:.45}
+.res{font-weight:800;white-space:nowrap}.good .res{color:var(--ok)}.bad .res{color:var(--no)}
+.fb{border-radius:16px;padding:9px 14px;margin-top:10px;font-weight:700}
+.fb.g{background:var(--okb);color:#14532d}.fb.r{background:#fef3c7;color:#78350f}
+.fb .th{font-weight:400;color:var(--ink)}
+.w{cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:5px;text-decoration-color:#38bdf8;-webkit-tap-highlight-color:#bae6fd}
+.spk{background:#e0f2fe;color:#0369a1;font-weight:700;font-size:.95rem;border-radius:99px;padding:5px 14px;margin:6px 3px 0}
+.c{text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:1rem}
+th,td{padding:6px 3px;text-align:center;border-bottom:2px solid #e2e8f0}th:first-child,td:first-child{text-align:left}
+td b{font-size:1.15rem}
+.tot{font-size:3.4rem;font-weight:800;line-height:1.1;text-align:center;color:#0c4a6e}
+.rep{border:5px solid #0369a1}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(15,23,42,.35);padding:12px 16px 20px;transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s;z-index:20;max-height:60vh;overflow:auto}
+#sheet.on{transform:none;visibility:visible}#sheetIn{max-width:600px;margin:0 auto}
+.row{border-bottom:2px dashed #cbd5e1;padding:7px 0}.row:last-child{border:none}
+.en{font-size:1.7rem;font-weight:800;color:#0369a1;line-height:1.25}.row b{color:#be123c}
+.cls{float:right;position:sticky;top:0;z-index:2;background:#e2e8f0;border-radius:99px;padding:6px 16px;font-weight:700}
+#sheet.tall{max-height:86vh}
+.v3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.v3 button{background:#f1f5f9;border:3px solid transparent;border-radius:12px;padding:3px 4px 5px;line-height:1.25;text-align:center}
+.v3 small{display:block;color:#475569;font-size:.82rem}.v3 b{display:block;color:#0369a1;font-size:1.12rem;overflow-wrap:anywhere}
+.v3 .now{border-color:#f59e0b;background:#fffbeb}
+.vt{font-weight:800;margin-top:8px}.vn{font-size:.95rem;color:#475569}
+.vh{margin-top:14px;background:#e0f2fe;color:#0c4a6e;border-radius:10px;padding:4px 12px}
+.pk{text-align:center;margin:2px 0 8px}
+.pk button{border-radius:12px;padding:5px 14px;font-weight:700;background:#fff;border:2px dashed #94a3b8;color:#334155}
+.pk .ask2{font-weight:700;margin-bottom:4px}.pk .yes{background:#fef3c7;border:2px solid #d97706;color:#78350f}.pk .nope{border:2px solid #94a3b8;margin-left:6px}
+@media(max-width:400px){body{font-size:18px}.sen{font-size:1.32rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet" role="dialog" aria-label="คำแปล"><div id="sheetIn"></div></div>
+<script>
+/* ===== คำศัพท์: คำ | คำอ่าน | คำแปล ===== */
+var D={};
+`if|อิฟ|ถ้า
+you|ยู|คุณ
+heat|ฮีท|ทำให้ร้อน
+heated|ฮีท-ทิด|ทำให้ร้อน (อดีต)
+ice|ไอซ์|น้ำแข็ง
+it|อิท|มัน
+melts|เมลท์ส|ละลาย
+don't|โดนท์|ไม่
+sleep|สลีพ|นอนหลับ
+feel|ฟีล|รู้สึก
+tired|ไท-เออร์ด|เหนื่อย
+touch|ทัช|แตะ, สัมผัส
+fire|ไฟ-เออร์|ไฟ
+burns|เบิร์นส์|ไหม้, ลวก
+plants|แพลนท์ส|ต้นไม้
+get|เก็ท|ได้รับ
+gets|เก็ทส์|กลายเป็น
+got|ก็อท|ได้รับ, กลายเป็น (อดีต)
+getting|เก็ท-ทิ่ง|กำลังได้รับ, กำลังกลายเป็น
+no|โน|ไม่มี
+water|วอ-เทอร์|น้ำ
+they|เดย์|พวกมัน, พวกเขา
+die|ดาย|ตาย
+mix|มิกซ์|ผสม
+red|เร็ด|สีแดง
+and|แอนด์|และ
+yellow|เยล-โล่|สีเหลือง
+orange|ออ-เริ่นจ์|สีส้ม
+press|เพรส|กด
+the|เดอะ|คำนำหน้าคำนาม (นั้น)
+button|บัท-เทิ่น|ปุ่ม
+light|ไลท์|ไฟ, หลอดไฟ
+turns|เทิร์นส์|เปิด (turns on)
+turned|เทิร์นด์|เปิด (อดีต)
+turning|เทิร์น-นิ่ง|กำลังเปิด
+on|ออน|ติด, เปิด
+babies|เบ-บี้ส์|เด็กทารก (หลายคน)
+are|อาร์|เป็น, อยู่, คือ
+hungry|ฮัง-กรี้|หิว
+cry|คราย|ร้องไห้
+cried|ครายด์|ร้องไห้ (อดีต)
+crying|คราย-อิ้ง|กำลังร้องไห้
+eat|อีท|กิน
+ate|เอท|กิน (อดีต)
+eating|อีท-ทิ่ง|กำลังกิน
+too|ทู|เกินไป
+much|มัช|มาก
+sick|ซิค|ป่วย, คลื่นไส้
+very|เว-รี่|มาก
+cold|โคลด์|เย็น, หนาว
+becomes|บี-คัมส์|กลายเป็น
+rains|เรนส์|ฝนตก
+rained|เรนด์|ฝนตก (อดีต)
+raining|เรน-นิ่ง|ฝนกำลังตก
+we|วี|พวกเรา
+use|ยูส|ใช้
+umbrellas|อัม-เบรล-ล่าส์|ร่ม (หลายคัน)
+tomorrow|ทู-มอ-โร่|พรุ่งนี้
+i|ไอ|ฉัน
+will|วิล|จะ
+stay|สเตย์|อยู่, พัก
+home|โฮม|บ้าน
+study|สตัด-ดี้|เรียน, อ่านหนังสือ
+hard|ฮาร์ด|อย่างหนัก, ตั้งใจ
+pass|พาส|สอบผ่าน
+test|เทสท์|การสอบ
+she|ชี|เธอ (ผู้หญิง)
+is|อีส|เป็น, อยู่, คือ
+noodles|นู-เดิลส์|ก๋วยเตี๋ยว, บะหมี่
+miss|มิส|พลาด, ไม่ทัน
+bus|บัส|รถบัส
+be|บี|เป็น, อยู่, คือ
+late|เลท|สาย
+have|แฮฟว์|มี
+money|มัน-นี่|เงิน
+buy|บาย|ซื้อ
+bought|บอท|ซื้อ (อดีต)
+buying|บาย-อิ้ง|กำลังซื้อ
+a|อะ|หนึ่ง
+new|นิว|ใหม่
+phone|โฟน|โทรศัพท์
+run|รัน|วิ่ง
+fast|ฟาสท์|เร็ว
+win|วิน|ชนะ
+won|วอน|ชนะ (อดีต)
+winning|วิน-นิ่ง|กำลังชนะ
+race|เรซ|การแข่งขัน
+early|เออร์-ลี่|เร็ว, แต่หัวค่ำ
+slept|สเล็พท์|นอนหลับ (อดีต)
+sleeping|สลีพ-พิ่ง|กำลังนอนหลับ
+he|ฮี|เขา (ผู้ชาย)
+helps|เฮลพ์ส|ช่วย
+help|เฮลพ์|ช่วย
+helping|เฮลพ์-พิ่ง|กำลังช่วย
+his|ฮิส|ของเขา
+mom|มัม|แม่
+happy|แฮพ-ปี้|มีความสุข, ดีใจ
+hot|ฮ็อท|ร้อน
+swim|สวิม|ว่ายน้ำ
+being|บี-อิ้ง|กำลังเป็น
+come|คัม|มา
+coming|คัม-มิ่ง|กำลังมา
+teacher|ที-เชอร์|ครู
+angry|แอง-กรี้|โกรธ
+were|เวอร์|เป็น, อยู่, คือ (สมมติ)
+bird|เบิร์ด|นก
+would|วูด|จะ (สมมติ)
+fly|ฟลาย|บิน
+in|อิน|ใน
+sky|สกาย|ท้องฟ้า
+had|แฮด|มี (V.2 ของ have)
+million|มิล-เลี่ยน|ล้าน
+baht|บาท|บาท (เงินไทย)
+big|บิ๊ก|ใหญ่
+house|เฮ้าส์|บ้าน
+fish|ฟิช|ปลา
+live|ลิฟว์|อาศัยอยู่
+sea|ซี|ทะเล
+met|เม็ท|พบ, เจอ (V.2 ของ meet)
+ghost|โกสท์|ผี
+away|อะ-เวย์|หนีไป, ออกไป
+cat|แคท|แมว
+all|ออล|ทั้งหมด, ตลอด
+day|เดย์|วัน
+car|คาร์|รถยนต์
+drive|ไดรฟว์|ขับรถ
+to|ทู|ไปที่, ถึง
+school|สคูล|โรงเรียน
+doctor|ด็อก-เทอร์|หมอ
+people|พี-เพิ้ล|ผู้คน
+am|แอม|เป็น, อยู่, คือ
+rich|ริช|รวย
+travel|แทร-เวิล|เดินทาง, เที่ยว
+world|เวิลด์|โลก
+robot|โร-บ็อท|หุ่นยนต์
+do|ดู|ทำ
+my|มาย|ของฉัน
+homework|โฮม-เวิร์ค|การบ้าน
+knew|นิว|รู้ (V.2 ของ know)
+know|โน|รู้
+answer|อาน-เซอร์|คำตอบ
+tell|เทล|บอก
+type|ไทพ์|ชนิด, แบบ
+clause|คลอส|ประโยคย่อย
+main|เมน|หลัก
+turns on|เทิร์นส์ ออน|เปิดติด
+turned on|เทิร์นด์ ออน|เปิดติด (อดีต)
+turning on|เทิร์น-นิ่ง ออน|กำลังเปิดติด
+will buy|วิล บาย|จะซื้อ
+will win|วิล วิน|จะชนะ
+will sleep|วิล สลีพ|จะนอน
+will help|วิล เฮลพ์|จะช่วย
+will be|วิล บี|จะเป็น, จะอยู่
+will come|วิล คัม|จะมา
+will drive|วิล ไดรฟว์|จะขับรถ
+will have|วิล แฮฟว์|จะมี
+will know|วิล โน|จะรู้
+would sleep|วูด สลีพ|จะนอน (สมมติ)
+would drive|วูด ไดรฟว์|จะขับรถ (สมมติ)
+would help|วูด เฮลพ์|จะช่วย (สมมติ)`.split('\n').forEach(function(l){var p=l.split('|');D[p[0]]=[p[1],p[2]];});
+
+/* ===== กริยา 3 ช่อง: ช่อง1 | อ่าน | ช่อง2 | อ่าน | ช่อง3 | อ่าน | แปล | รูปอื่นที่ใช้ในเกม | r = เติม -ed ===== */
+var V=[],VF={};
+`is / am / are|อีส / แอม / อาร์|was / were|วอส / เวอร์|been|บีน|เป็น, อยู่, คือ|be,is,am,are,were,being|
+become|บี-คัม|became|บี-เคม|become|บี-คัม|กลายเป็น|becomes|
+buy|บาย|bought|บอท|bought|บอท|ซื้อ|buying|
+come|คัม|came|เคม|come|คัม|มา|coming|
+do|ดู|did|ดิด|done|ดัน|ทำ|don't|
+drive|ไดรฟว์|drove|โดรฟว์|driven|ดริฟ-เวิ่น|ขับรถ||
+eat|อีท|ate|เอท|eaten|อีท-เทิ่น|กิน|eating|
+feel|ฟีล|felt|เฟ็ลท์|felt|เฟ็ลท์|รู้สึก||
+fly|ฟลาย|flew|ฟลู|flown|โฟลน|บิน||
+get|เก็ท|got|ก็อท|got|ก็อท|ได้รับ, กลายเป็น|gets,getting|
+have|แฮฟว์|had|แฮด|had|แฮด|มี||
+know|โน|knew|นิว|known|โนน|รู้||
+meet|มีท|met|เม็ท|met|เม็ท|พบ, เจอ||
+run|รัน|ran|แรน|run|รัน|วิ่ง||
+sleep|สลีพ|slept|สเล็พท์|slept|สเล็พท์|นอนหลับ|sleeping|
+swim|สวิม|swam|สแวม|swum|สวัม|ว่ายน้ำ||
+tell|เทล|told|โทลด์|told|โทลด์|บอก||
+win|วิน|won|วอน|won|วอน|ชนะ|winning|
+burn|เบิร์น|burned|เบิร์นด์|burned|เบิร์นด์|ไหม้, ลวก|burns|r
+cry|คราย|cried|ครายด์|cried|ครายด์|ร้องไห้|crying|r
+die|ดาย|died|ดายด์|died|ดายด์|ตาย||r
+heat|ฮีท|heated|ฮีท-ทิด|heated|ฮีท-ทิด|ทำให้ร้อน||r
+help|เฮลพ์|helped|เฮลพ์ท|helped|เฮลพ์ท|ช่วย|helps,helping|r
+live|ลิฟว์|lived|ลิฟว์ด|lived|ลิฟว์ด|อาศัยอยู่||r
+melt|เมลท์|melted|เมล-ทิด|melted|เมล-ทิด|ละลาย|melts|r
+miss|มิส|missed|มิสท์|missed|มิสท์|พลาด, ไม่ทัน||r
+mix|มิกซ์|mixed|มิกซ์ท|mixed|มิกซ์ท|ผสม||r
+pass|พาส|passed|พาสท์|passed|พาสท์|สอบผ่าน||r
+press|เพรส|pressed|เพรสท์|pressed|เพรสท์|กด||r
+rain|เรน|rained|เรนด์|rained|เรนด์|ฝนตก|rains,raining|r
+stay|สเตย์|stayed|สเตย์ด|stayed|สเตย์ด|อยู่, พัก||r
+study|สตัด-ดี้|studied|สตัด-ดีด|studied|สตัด-ดีด|เรียน, อ่านหนังสือ||r
+touch|ทัช|touched|ทัชท์|touched|ทัชท์|แตะ, สัมผัส||r
+travel|แทร-เวิล|travelled|แทร-เวิลด์|travelled|แทร-เวิลด์|เดินทาง, เที่ยว||r
+turn|เทิร์น|turned|เทิร์นด์|turned|เทิร์นด์|เปิด, หมุน|turns,turning|r
+use|ยูส|used|ยูสด์|used|ยูสด์|ใช้||r`.split('\n').forEach(function(l){var p=l.split('|'),v={f:[p[0],p[2],p[4]],r:[p[1],p[3],p[5]],th:p[6],reg:p[8]==='r'};V.push(v);
+  v.f.concat(p[7]?p[7].split(','):[]).forEach(function(x){if(x.indexOf('/')<0)VF[x]=v;});});
+/* กล่อง 3 ช่อง: แตะแต่ละช่องเพื่อฟังเสียง, กรอบเหลือง = คำที่กำลังดู */
+function v3(v,w){var hit=-1,n='';if(w){v.f.forEach(function(x,i){if(hit<0&&x.split(' / ').indexOf(w)>=0)hit=i;});
+    if(hit<0){if(/ing$/.test(w))n=w+' คือกริยาเติม -ing ไม่ใช่ช่อง 1, 2 หรือ 3';else if(w==="don't"){hit=0;n="don't = do + not";}else if(w==='be')n='be คือรูปเดิม ใช้หลัง will / would';else{hit=0;n=w+' = ช่อง 1 เติม s (ใช้กับ he, she, it)';}}}
+  return '<div class="v3">'+v.f.map(function(x,i){return '<button data-say="'+esc(x.replace(/ \/ /g,', '))+'"'+(i===hit?' class="now"':'')+'><small>ช่อง '+(i+1)+'</small><b>'+x+'</b><small>'+v.r[i]+'</small></button>';}).join('')+'</div>'+(n?'<div class="vn">'+n+'</div>':'');}
+function vAll(v){return esc(v.f.join(', ').replace(/ \/ /g,', '));}
+function vInfo(w){w=w.toLowerCase();if(w==='will'||w==='would')return '<div class="vn">กริยาช่วย: will = จะ, would = จะ (สมมติ) ไม่มีช่อง 3<br>หลัง will / would ใช้กริยาช่อง 1 (is, am, are ใช้ be)</div>';
+  var v=VF[w];return v?'<div class="vt">กริยา 3 ช่อง <button class="spk" data-say="'+vAll(v)+'">🔊 ฟังทั้ง 3 ช่อง</button></div>'+v3(v,w):'';}
+function showVerbs(){function sec(t,g){return '<h2 class="vh">'+t+'</h2>'+V.filter(function(v){return v.reg===g;}).map(function(v){return '<div class="row"><b>'+v.th+'</b>'+v3(v)+'</div>';}).join('');}
+  sheetIn.innerHTML='<button class="cls" data-close="1">ปิด ✕</button><h2>📘 กริยา 3 ช่อง</h2><div class="vn">'+V.length+' คำที่ใช้ในเกม แตะช่องไหนก็ได้เพื่อฟังเสียง</div>'+sec('กลุ่มเปลี่ยนรูป (ต้องจำ)',false)+sec('กลุ่มเติม -ed (ช่อง 2 = ช่อง 3)',true);
+  sheet.classList.add('on','tall');sheet.scrollTop=0;}
+
+/* ===== เนื้อหา =====
+ m = จับคู่ [เหตุ, ภาพ, ผล, ภาพ, แปล, ตัวหลอก(ลำดับข้อ)]
+ n = เติมกริยา main clause, i = เติมกริยา if clause : [ประโยคหน้า, ประโยคหลัง, ตัวเลือก(ตัวแรกถูก), ภาพ, แปล] */
+var TY=[
+{e:'🧊',name:'Type 0',mean:'เรื่องจริงเสมอ',fi:'If + V.1',fn:'V.1',tip:'เรื่องที่เกิดขึ้นจริงทุกครั้ง ใช้ **V.1 ทั้งสองฝั่ง**',ti:'ฝั่ง If ของ Type 0 ใช้ V.1',tn:'ฝั่งผลของ Type 0 ใช้ V.1',
+ ex:['If you heat ice,','it melts.','🔥🧊 ➜ 💧','ถ้าคุณทำให้น้ำแข็งร้อน มันจะละลาย'],
+ m:[['If you heat ice,','🔥🧊','it melts.','💧','ถ้าคุณทำให้น้ำแข็งร้อน มันจะละลาย',[1,3]],
+    ["If you don't sleep,",'🌙👀','you feel tired.','😫','ถ้าคุณไม่นอน คุณจะรู้สึกเหนื่อย',[0,3]],
+    ['If you touch fire,','🔥✋','it burns you.','🤕','ถ้าคุณแตะไฟ มันจะลวกคุณ',[1,3]],
+    ['If plants get no water,','🌱🚫','they die.','🥀','ถ้าต้นไม้ไม่ได้รับน้ำ พวกมันจะตาย',[0,2]]],
+ n:[['If you mix red and yellow,','you ___ orange.',['get','got','getting'],'🔴 + 🌕 ➜ 🍊','ถ้าคุณผสมสีแดงกับสีเหลือง คุณจะได้สีส้ม'],
+    ['If you press the button,','the light ___.',['turns on','turned on','turning on'],'👆 ➜ 💡','ถ้าคุณกดปุ่ม ไฟจะติด'],
+    ['If babies are hungry,','they ___.',['cry','cried','crying'],'👶🍼 ➜ 😭','ถ้าเด็กทารกหิว พวกเขาจะร้องไห้']],
+ i:[['If you ___ too much,','you feel sick.',['eat','ate','eating'],'🍰🍔🍕 ➜ 😷','ถ้าคุณกินมากเกินไป คุณจะรู้สึกคลื่นไส้'],
+    ['If water ___ very cold,','it becomes ice.',['gets','got','getting'],'💧❄️ ➜ 🧊','ถ้าน้ำเย็นมาก ๆ มันจะกลายเป็นน้ำแข็ง'],
+    ['If it ___,','we use umbrellas.',['rains','rained','raining'],'🌧️ ➜ ☂️','ถ้าฝนตก พวกเราใช้ร่ม']]},
+{e:'🌧️',name:'Type 1',mean:'อาจเกิดขึ้นจริงในอนาคต',fi:'If + V.1',fn:'will + V.1',tip:'เรื่องที่เป็นไปได้ ฝั่ง If ใช้ **V.1** ฝั่งผลใช้ **will**',ti:'ฝั่ง If ของ Type 1 ใช้ V.1 ห้ามใส่ will',tn:'ฝั่งผลของ Type 1 ต้องมี will',
+ ex:['If it rains tomorrow,','I will stay home.','🌧️ ➜ 🏠','ถ้าพรุ่งนี้ฝนตก ฉันจะอยู่บ้าน'],
+ m:[['If it rains tomorrow,','🌧️','I will stay home.','🏠','ถ้าพรุ่งนี้ฝนตก ฉันจะอยู่บ้าน',[1,2]],
+    ['If you study hard,','📚✏️','you will pass the test.','💯','ถ้าคุณตั้งใจเรียน คุณจะสอบผ่าน',[2,3]],
+    ['If she is hungry,','👧🍽️','she will eat noodles.','🍜','ถ้าเธอหิว เธอจะกินก๋วยเตี๋ยว',[1,3]],
+    ['If they miss the bus,','🚌💨','they will be late.','⏰','ถ้าพวกเขาไปไม่ทันรถบัส พวกเขาจะสาย',[1,2]]],
+ n:[['If I have money,','I ___ a new phone.',['will buy','bought','buying'],'💰 ➜ 📱','ถ้าฉันมีเงิน ฉันจะซื้อโทรศัพท์เครื่องใหม่'],
+    ['If you run fast,','you ___ the race.',['will win','won','winning'],'🏃 ➜ 🏆','ถ้าคุณวิ่งเร็ว คุณจะชนะการแข่งขัน'],
+    ['If we are tired,','we ___ early.',['will sleep','slept','sleeping'],'😫 ➜ 🛌','ถ้าพวกเราเหนื่อย พวกเราจะนอนเร็ว']],
+ i:[['If he ___ his mom,','she will be happy.',['helps','will help','helping'],'👦🍽️ ➜ 😊','ถ้าเขาช่วยแม่ แม่จะดีใจ'],
+    ['If it ___ hot,','we will swim.',['is','will be','being'],'☀️ ➜ 🏊','ถ้าอากาศร้อน พวกเราจะว่ายน้ำ'],
+    ['If you ___ late,','the teacher will be angry.',['come','will come','coming'],'⏰🏫 ➜ 😠','ถ้าคุณมาสาย ครูจะโกรธ']]},
+{e:'🐦',name:'Type 2',mean:'สมมติ ไม่จริงในตอนนี้',fi:'If + V.2',fn:'would + V.1',tip:'เรื่องสมมติ ฝั่ง If ใช้ **V.2** ฝั่งผลใช้ **would** (ถ้าแปลว่า เป็น ใช้ **were**)',ti:'ฝั่ง If ของ Type 2 ใช้ V.2 เช่น were, had, knew',tn:'ฝั่งผลของ Type 2 ต้องมี would',
+ ex:['If I were a bird,','I would fly in the sky.','🐦 ➜ ☁️','ถ้าฉันเป็นนก ฉันจะบินบนท้องฟ้า (จริง ๆ ฉันไม่ใช่นก)'],
+ m:[['If I were a bird,','🐦','I would fly in the sky.','☁️','ถ้าฉันเป็นนก ฉันจะบินบนท้องฟ้า',[1,2]],
+    ['If I had a million baht,','💰💰','I would buy a big house.','🏠','ถ้าฉันมีเงินหนึ่งล้านบาท ฉันจะซื้อบ้านหลังใหญ่',[0,2]],
+    ['If I were a fish,','🐟','I would live in the sea.','🌊','ถ้าฉันเป็นปลา ฉันจะอาศัยอยู่ในทะเล',[0,1]],
+    ['If I met a ghost,','👻','I would run away.','🏃💨','ถ้าฉันเจอผี ฉันจะวิ่งหนี',[1,2]]],
+ n:[['If I were a cat,','I ___ all day.',['would sleep','will sleep','sleep'],'🐱 ➜ 😴','ถ้าฉันเป็นแมว ฉันจะนอนทั้งวัน'],
+    ['If I had a car,','I ___ to school.',['would drive','will drive','drive'],'🚗 ➜ 🏫','ถ้าฉันมีรถยนต์ ฉันจะขับรถไปโรงเรียน'],
+    ['If I were a doctor,','I ___ sick people.',['would help','will help','help'],'🏥 ➜ 🤒','ถ้าฉันเป็นหมอ ฉันจะช่วยคนป่วย']],
+ i:[['If I ___ rich,','I would travel the world.',['were','am','will be'],'🤑 ➜ ✈️🌍','ถ้าฉันรวย ฉันจะเที่ยวรอบโลก'],
+    ['If I ___ a robot,','it would do my homework.',['had','have','will have'],'🤖 ➜ 📝','ถ้าฉันมีหุ่นยนต์ มันจะทำการบ้านของฉัน'],
+    ['If I ___ the answer,','I would tell you.',['knew','know','will know'],'💡 ➜ 💬','ถ้าฉันรู้คำตอบ ฉันจะบอกคุณ']]}
+];
+var PART={m:['จับคู่',4],n:['เติมฝั่งผล',3],i:['เติมฝั่ง If',3]};
+
+/* ===== เครื่องมือ ===== */
+var app=document.getElementById('app'),sheet=document.getElementById('sheet'),sheetIn=document.getElementById('sheetIn');
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function W(s){return s.split(/([A-Za-z]+(?:'[a-z]+)?)/).map(function(t){return D[t.toLowerCase()]?'<span class="w" role="button" tabindex="0" data-w="'+esc(t)+'">'+t+'</span>':esc(t);}).join('');}
+function PH(p){return '<span class="w" role="button" tabindex="0" data-w="'+esc(p)+'">'+esc(p)+'</span>';}
+function B(s){return s.split('**').map(function(t,i){return i%2?'<b>'+W(t)+'</b>':W(t);}).join('');}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function speak(text,lang,rate){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;
+  var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].lang.replace('_','-').toLowerCase().indexOf(lang.slice(0,2))===0){u.voice=vs[i];break;}}speechSynthesis.speak(u);}catch(e){}}
+function spk(t){return '<button class="spk" data-say="'+esc(t)+'">🔊 ฟังประโยค</button><button class="spk" data-say="'+esc(t)+'" data-slow="1">🐢 ช้า ๆ</button>';}
+function row(en){var d=D[en.toLowerCase()],th=d[1].replace(/\(.*?\)/g,'').replace(/,/g,' หรือ ');return '<div class="row"><div class="en">'+esc(en)+'</div><div>คำอ่าน: <b>'+d[0]+'</b></div><div>คำแปล: <b>'+d[1]+'</b></div><button class="spk" data-say="'+esc(en)+'">🔊 ฟังเสียง</button><button class="spk" data-say="'+esc(en)+'" data-slow="1">🐢 ช้า ๆ</button><button class="spk" data-say="'+esc(th)+'" data-th="1">🔊 คำแปล</button>'+vInfo(en)+'</div>';}
+function showWord(t){var h='<button class="cls" data-close="1">ปิด ✕</button>'+row(t),p=t.split(' ');if(p.length>1)p.forEach(function(x){h+=row(x);});sheetIn.innerHTML=h;sheet.classList.remove('tall');sheet.classList.add('on');sheet.scrollTop=0;speak(t,'en-US',.8);}
+function hideWord(){sheet.classList.remove('on');}
+
+/* ===== ข้อมูลนักเรียน (จำไว้ในเครื่อง) ===== */
+var KEY='ifeasy012',mem={},S=null,cur=null;
+function load(){try{mem=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){mem={};}}
+function save(){if(S)mem[S.id]=S;try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
+function newOrder(){var o=[];['m','n','i'].forEach(function(p){shuf(p==='m'?[0,1,2,3]:[0,1,2]).forEach(function(k){o.push(p+k);});});return o;}
+function login(n,c,no){var id=[n,c,no].join('|').replace(/\s+/g,' ').toLowerCase();S=mem[id]||{id:id,n:n,c:c,no:no,t:[0,1,2].map(function(){return {o:newOrder(),a:[],end:''};})};mem.last=id;save();}
+function score(t,p){var x=S.t[t],s=0;x.a.forEach(function(v,i){if(v&&(!p||x.o[i].charAt(0)===p))s++;});return s;}
+function total(){return score(0)+score(1)+score(2);}
+function doneAll(){return S.t.every(function(x){return x.a.length===10;});}
+
+/* ===== หน้าจอ ===== */
+function put(h){hideWord();app.innerHTML=h;window.scrollTo(0,0);}
+function warn(){return 'speechSynthesis' in window?'':'<div class="fb r">เครื่องนี้ยังฟังเสียงไม่ได้ ให้เปิดลิงก์ด้วย Chrome หรือ Safari แทนการเปิดใน LINE</div>';}
+function pgLogin(msg,v){cur=null;v=v||['','ม.3/',''];
+  put('<div class="card"><div class="pic">🧊 🌧️ 🐦</div><h1 class="c">If Clause ง่าย ๆ</h1><div class="c mut">Type 0, 1, 2</div><form id="f"><label for="n">ชื่อ-สกุล</label><input id="n" maxlength="60" autocomplete="off" value="'+esc(v[0])+'"><div class="half"><div><label for="c">ชั้น</label><input id="c" maxlength="12" autocomplete="off" value="'+esc(v[1])+'"></div><div><label for="no">เลขที่</label><input id="no" maxlength="3" inputmode="numeric" autocomplete="off" value="'+esc(v[2])+'"></div></div>'+(msg?'<div class="err" role="alert">'+msg+'</div>':'')+'<button class="big" type="submit">เริ่ม</button></form></div>'+
+  '<div class="card"><h2>วิธีเล่น</h2>1. ไม่รู้คำไหน <b>แตะที่คำนั้น</b> จะเห็นคำอ่าน คำแปล และได้ยินเสียง ถ้าเป็นคำกริยาจะเห็น <b>กริยา 3 ช่อง</b> ด้วย<br>2. กดปุ่ม <b>เลือก</b> เพื่อตอบ<br>3. ตอบถูกครั้งแรกได้ 1 คะแนน ถ้าผิดลองใหม่ได้<br>4. ข้อเติมคำ กดดูโครงสร้างได้ แต่ <b>หัก 1 คะแนน</b><br>5. ทำครบแล้ว <b>แคปหน้าคะแนนส่งครู</b></div>'+warn());}
+function pgMenu(){cur=null;var nx=-1;S.t.forEach(function(x,i){if(nx<0&&x.a.length<10)nx=i;});
+  put('<div class="card"><h1>'+esc(S.n)+'</h1><div class="mut">ชั้น '+esc(S.c)+' เลขที่ '+esc(S.no)+'</div></div>'+TY.map(function(t,i){var x=S.t[i],d=x.a.length;return '<button class="menu'+(i===nx?' now':'')+'" data-type="'+i+'"><span class="e">'+t.e+'</span><span><b>'+t.name+'</b>'+t.mean+'</span><span class="sc">'+(d===10?'✅<br>'+score(i)+'/10':d?'ทำแล้ว<br>'+d+' ข้อ':i===nx?'เริ่ม ▶':'ยังไม่ทำ')+'</span></button>';}).join('')+
+  '<button class="big alt" data-verbs="1">📘 กริยา 3 ช่อง ทุกคำในเกม</button><button class="big'+(doneAll()?'':' alt')+'" data-go="report">📸 ดูหน้าคะแนน</button><button class="big alt" data-go="logout">เปลี่ยนชื่อผู้เล่น</button>'+warn());}
+function fm(t,h){return '<div class="fm"><span class="fi'+(h==='i'?' hl':'')+'">'+W(t.fi)+'</span><span class="fn'+(h==='n'?' hl':'')+'">'+W(t.fn)+'</span></div>';}
+function pgLesson(i,prac){var t=TY[i],x=t.ex;cur={t:i,prac:prac,lesson:1};
+  put('<div class="bar"><button class="home" data-go="menu">🏠 หน้าแรก</button></div><div class="card"><h1>'+t.e+' '+W(t.name)+'</h1><h2>'+t.mean+'</h2><p>'+B(t.tip)+'</p></div><div class="card c">'+fm(t)+'<div class="pic">'+x[2]+'</div><div class="sen"><span class="ic">'+W(x[0])+'</span> <span class="mc">'+W(x[1])+'</span></div><div>'+x[3]+'</div>'+spk(x[0]+' '+x[1])+'<div style="margin-top:8px"><span class="lab i">สีน้ำเงิน = เหตุ</span> <span class="lab m">สีส้ม = ผล</span></div></div>'+(prac?'':'<div class="fb r">จำโครงสร้างนี้ไว้ก่อนเริ่ม <span class="th">ตอนเติมคำจะซ่อนไว้ ถ้ากดดูหัก 1 คะแนน</span></div>')+'<button class="big" data-go="start">'+(prac?'เริ่มฝึก (ไม่นับคะแนน)':'เริ่มทำ 10 ข้อ')+'</button>');}
+/* กรอบโครงสร้าง ซ่อนไว้ กดดูแล้วหัก 1 คะแนน (คะแนนของข้อนั้น) */
+function peekBox(t,p){var c=cur;if(c.peek)return fm(t,p);if(c.ok)return '';var free=c.prac||c.miss;
+  if(c.sure)return '<div class="pk"><div class="ask2">ดูแล้วหัก 1 คะแนน จะดูไหม</div><button class="yes" data-peek="yes">ดูเลย</button><button class="nope" data-peek="no">ไม่ดู</button></div>';
+  return '<div class="pk"><button data-peek="'+(free?'yes':'ask')+'">🔒 ดูโครงสร้าง '+(c.prac?'':free?'(ไม่หักเพิ่ม)':'(หัก 1 คะแนน)')+'</button></div>';}
+function peek(v){var c=cur;if(v==='ask')c.sure=1;else if(v==='no')c.sure=0;else{c.sure=0;c.peek=1;
+    if(!c.prac&&!c.miss){c.cost=1;var x=S.t[c.t];(x.h||(x.h={}))[c.k]=1;save();}}drawQ();}
+function peeks(i){return Object.keys(S.t[i].h||{}).length;}
+function start(){var i=cur.t,p=cur.prac;cur={t:i,prac:p,o:p?newOrder():S.t[i].o,k:p?0:S.t[i].a.length,got:0};question();}
+function question(){
+  var c=cur,t=TY[c.t],q=c.o[c.k],p=q.charAt(0),it=t[p][+q.slice(1)];c.p=p;c.it=it;c.miss=!c.prac&&S.t[c.t].w===c.k?1:0;c.ok=0;c.out={};c.sure=0;c.cost=!c.prac&&S.t[c.t].h&&S.t[c.t].h[c.k]?1:0;c.peek=c.cost;
+  c.opts=shuf(p==='m'?[+q.slice(1)].concat(it[5]):[0,1,2]);c.ans=p==='m'?+q.slice(1):0;drawQ();window.scrollTo(0,0);}
+function drawQ(){
+  var c=cur,t=TY[c.t],p=c.p,it=c.it,h='<div class="bar"><button class="home" data-go="menu">🏠</button><div class="pg"><i style="width:'+(c.k+(c.ok?1:0))*10+'%"></i></div><span class="ct">'+(c.prac?'ฝึก ':'')+'ข้อ '+(c.k+1)+'/10</span><button class="home" data-verbs="1" aria-label="กริยา 3 ช่อง">📘 3 ช่อง</button></div><div class="card">',full;
+  if(p==='m'){full=it[0]+' '+it[2];
+    h+='<div class="ask">'+W(t.name)+': จับคู่เหตุกับผล</div><div class="cause"><span class="lab i">เหตุ</span><div class="pic">'+it[1]+(c.ok?' ➜ '+it[3]:'')+'</div><div class="sen"><span class="ic">'+W(it[0])+'</span>'+(c.ok?' <span class="mc">'+W(it[2])+'</span>':'')+'</div>'+spk(c.ok?full:it[0])+'</div></div>';
+    if(!c.ok)h+='<div class="c"><span class="lab m">ผล: เลือก 1 ข้อ</span></div>';
+  }else{full=(it[0]+' '+it[1]).replace('___',it[2][0]);
+    var bl=c.ok?'<span class="blank ok">'+PH(it[2][0])+'</span>':'<span class="blank">&nbsp;</span>',f=function(s){return s.split('___').map(W).join(bl);};
+    h+='<div class="ask">'+W(t.name)+': เติมคำกริยา'+(p==='n'?'<span class="mc">ฝั่งผล</span>':'<span class="ic">ฝั่ง '+W('If')+'</span>')+'</div>'+peekBox(t,p)+'<div class="pic">'+it[3]+'</div><div class="sen"><span class="ic">'+f(it[0])+'</span> <span class="mc">'+f(it[1])+'</span></div><div class="c">'+(c.ok?spk(full):spk((it[0]+' '+it[1]).replace('___',', , ,')))+'</div></div>';}
+  if(!c.ok||p!=='m')c.opts.forEach(function(o){var bad=c.out[o],good=c.ok&&o===c.ans,cl=good?' good':bad?' bad':c.ok?' off':'';
+    if(p==='m'){var x=t.m[o];h+='<div class="opt'+cl+'"><span class="oe">'+x[3]+'</span><span class="ot mc">'+W(x[2])+'</span>';}
+    else h+='<div class="opt'+cl+'"><span class="ot">'+PH(it[2][o])+'</span>';
+    h+=good?'<span class="res">✓ ถูก</span>':bad?'<span class="res">✕</span>':c.ok?'':'<button class="pick" data-pick="'+o+'">เลือก</button>';h+='</div>';});
+  if(c.ok)h+='<div class="fb g" role="status">'+(c.miss?'ถูกแล้ว':c.cost?'ถูกแล้ว (ดูโครงสร้าง หัก 1 คะแนน)':'เก่งมาก! ถูกตั้งแต่ครั้งแรก')+'<div class="th">'+it[4]+'</div></div><button class="big" id="nx" data-go="next">'+(c.k===9?'ดูผล':'ข้อต่อไป ▶')+'</button>';
+  else if(c.miss&&Object.keys(c.out).length)h+='<div class="fb r" role="status">ยังไม่ใช่ ลองอีกครั้ง<div class="th">ใบ้: '+(p==='m'?'ดูภาพ แล้วแตะคำที่ไม่รู้ คิดว่าอะไรจะเกิดขึ้นตามมา':B(p==='n'?t.tn:t.ti))+'</div></div>';
+  hideWord();app.innerHTML=h;
+  if(c.ok){var b=document.getElementById('nx'),r=b.getBoundingClientRect();if(r.bottom>window.innerHeight)b.scrollIntoView({block:'end'});}
+  else if(Object.keys(c.out).length)app.lastElementChild.scrollIntoView({block:'nearest'});
+}
+function pick(o){var c=cur;if(c.ok||c.out[o])return;
+  if(o===c.ans){c.ok=1;if(!c.miss&&!c.cost)c.got++;if(!c.prac){var x=S.t[c.t];x.a[c.k]=c.miss||c.cost?0:1;if(x.a.length===10)x.end=new Date().toISOString();save();}
+    drawQ();var it=c.it;speak(c.p==='m'?it[0]+' '+it[2]:(it[0]+' '+it[1]).replace('___',it[2][0]),'en-US',.8);}
+  else{c.miss++;c.out[o]=1;if(!c.prac&&S.t[c.t].a.length===c.k){/* ตอบผิดแล้ว จำไว้ เผื่อปิดหน้าแล้วเปิดใหม่ */S.t[c.t].w=c.k;save();}drawQ();}
+}
+function next(){if(cur.k<9){cur.k++;question();}else pgEnd();}
+function pgEnd(){var i=cur.t,s=cur.prac?cur.got:score(i),p=cur.prac;cur=null;
+  put('<div class="card c"><div class="pic">'+(s>=8?'🏆':s>=5?'🌟':'💪')+'</div><h1>'+TY[i].name+' ครบ 10 ข้อแล้ว</h1><div class="tot">'+s+'/10</div>'+(p?'<div class="mut">คะแนนฝึก ไม่นับในหน้าส่งครู</div>':'')+'</div>'+(doneAll()?'<button class="big" data-go="report">📸 ไปหน้าคะแนน แคปส่งครู</button>':'')+'<button class="big'+(doneAll()?' alt':'')+'" data-go="menu">'+(doneAll()?'หน้าแรก':'ไปทำ Type ต่อไป ▶')+'</button>');}
+function pgReport(){cur=null;var all=doneAll(),e=S.t.map(function(x){return x.end;}).sort().pop(),d='';
+  if(all&&e)try{d=new Date(e).toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'});}catch(z){d=new Date(e).toLocaleString();}
+  put('<div class="card rep"><div class="c"><h2>คะแนน If Clause Type 0, 1, 2</h2><h1>'+esc(S.n)+'</h1><div>ชั้น '+esc(S.c)+' เลขที่ '+esc(S.no)+'</div></div><div class="tot">'+total()+'/30</div><table><tr><th></th><th>จับคู่</th><th>เติม<br>ฝั่งผล</th><th>เติม<br>ฝั่ง If</th><th>รวม</th></tr>'+TY.map(function(t,i){return '<tr><td><b>'+t.name+'</b></td><td>'+score(i,'m')+'/4</td><td>'+score(i,'n')+'/3</td><td>'+score(i,'i')+'/3</td><td><b>'+score(i)+'/10</b></td></tr>';}).join('')+'</table><div class="c" style="margin-top:8px">กดดูโครงสร้าง '+(peeks(0)+peeks(1)+peeks(2))+' ครั้ง<br>'+(all?'<b style="color:#15803d">✅ ทำครบแล้ว</b><br><span class="mut">'+d+'</span>':'<b style="color:#b91c1c">⚠️ ยังทำไม่ครบ (ทำแล้ว '+S.t.reduce(function(a,x){return a+x.a.length;},0)+' จาก 30 ข้อ)</b>')+'</div></div>'+(all?'<div class="fb g c">📸 แคปหน้าจอนี้ส่งครู</div>':'')+'<button class="big alt" data-go="menu">'+(all?'หน้าแรก':'กลับไปทำต่อ')+'</button>');}
+
+document.addEventListener('click',function(e){var t=e.target,a;
+  if((a=t.closest('[data-say]'))){speak(a.dataset.say,a.dataset.th?'th-TH':'en-US',a.dataset.slow?.45:a.dataset.th?.9:.8);return;}
+  if(t.closest('[data-close]')){hideWord();return;}
+  if((a=t.closest('[data-w]'))){showWord(a.dataset.w);return;}
+  if(sheet.classList.contains('on')&&!t.closest('#sheet')){hideWord();return;}
+  if((a=t.closest('[data-peek]'))){peek(a.dataset.peek);return;}
+  if(t.closest('[data-verbs]')){showVerbs();return;}
+  if((a=t.closest('[data-pick]'))){pick(+a.dataset.pick);return;}
+  if((a=t.closest('[data-type]'))){var i=+a.dataset.type;var n=S.t[i].a.length;if(n>0&&n<10){cur={t:i,prac:false};start();}else pgLesson(i,n===10);return;}
+  if((a=t.closest('[data-go]'))){var g=a.dataset.go;if(g==='menu')pgMenu();else if(g==='start')start();else if(g==='next')next();else if(g==='report')pgReport();else if(g==='logout'){S=null;delete mem.last;save();pgLogin();}}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hideWord();else if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.w){e.preventDefault();showWord(e.target.dataset.w);}});
+document.addEventListener('submit',function(e){e.preventDefault();var v=['n','c','no'].map(function(k){return document.getElementById(k).value.trim();});
+  if(!v[0]||!/\d$/.test(v[1])||/^ม\.?3\/?$/.test(v[1])||!/^\d+$/.test(v[2])){pgLogin(!v[0]?'กรุณาใส่ชื่อ-สกุล':!/^\d+$/.test(v[2])?'กรุณาใส่เลขที่เป็นตัวเลข':'กรุณาใส่ชั้นให้ครบ เช่น ม.3/2',v);return;}login(v[0],v[1],v[2]);pgMenu();});
+if('speechSynthesis' in window)try{speechSynthesis.getVoices();}catch(e){}
+load();if(mem.last&&mem[mem.last]){S=mem[mem.last];pgMenu();}else pgLogin();
+</script>
+</body>
+</html>
